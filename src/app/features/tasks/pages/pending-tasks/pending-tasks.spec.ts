@@ -48,7 +48,7 @@ describe('PendingTasks', () => {
     expect(dispatchSpy)
       .toHaveBeenCalledWith(
         addTask({
-          title: 'Prueba NgRx'
+          title: 'Nueva tarea'
         })
       );
 
@@ -198,7 +198,7 @@ describe('PendingTasks', () => {
 
     expect(dispatchSpy)
       .toHaveBeenCalledWith(
-        deleteForeverTask({
+        moveToTrash({
           id: expect.any(Number)
         })
       );
