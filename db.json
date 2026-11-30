@@ -29,6 +29,12 @@
       "completada": false,
       "fechaCreacion": "2026-11-12T12:23:34.887Z",
       "id": "qKyXPYkTkoM"
+    },
+    {
+      "titulo": "Gracias",
+      "completada": false,
+      "fechaCreacion": "2026-11-30T10:05:08.459Z",
+      "id": "21K_fDni7Y4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

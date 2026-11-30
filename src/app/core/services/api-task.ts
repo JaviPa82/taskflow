@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Task, NuevaTask } from '../models/task.interface'
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -8,27 +9,29 @@ import { Task, NuevaTask } from '../models/task.interface'
 export class ApiTaskService {
 
   private http = inject(HttpClient);
+  private apiUrl = environment.apiUrl;
 
   getTasks() {
+    console.log(environment);
     return this.http.get<Task[]>(
-      'http://localhost:3000/tasks'
+      this.apiUrl
     );
   }
   crearTarea(task: NuevaTask) {
     return this.http.post<Task>(
-      'http://localhost:3000/tasks',
+      this.apiUrl,
       task
     );
   }
   actualizarTarea(task: Task) {
-    return this.http.put<Task>(
-      `http://localhost:3000/tasks/${task.id}`,
+      return this.http.put<Task>(
+      `${this.apiUrl}/${task.id}`,
       task
     );
   }
   eliminarTarea(id: number|string) {
     return this.http.delete<Task>(
-      `http://localhost:3000/tasks/${id}`
+      `${this.apiUrl}/${id}`
     );
   }
 
