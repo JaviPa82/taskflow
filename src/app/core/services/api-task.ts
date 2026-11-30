@@ -12,7 +12,6 @@ export class ApiTaskService {
   private apiUrl = environment.apiUrl;
 
   getTasks() {
-    console.log(environment);
     return this.http.get<Task[]>(
       this.apiUrl
     );

@@ -3,28 +3,10 @@ import { AuthService } from '../../../../core/services/auth';
 import { TaskList } from '../../components/task-list/task-list';
 import { AsyncPipe } from '@angular/common';
 
-import { Store } from '@ngrx/store';
-
-import {
-  addTask,
-  deleteForeverTask,
-  toggleTask,
-  editTask,
-  moveToTrash
-} from '../../store/task.actions';
-
-import {
-  selectTasks,
-  selectCompletedTasks,
-  selectPendingTasks,
-  selectTotalCount,
-  selectPendingCount,
-  selectCompletedCount
-} from '../../store/selectors/task.selectors';
-
-import { AppState } from '../../store/task.state';
 
 import { take } from 'rxjs';
+
+import { TaskFacade } from '../../store/facades/tasks.facade'
 
 @Component({
   selector: 'app-pending-tasks',
@@ -37,56 +19,49 @@ import { take } from 'rxjs';
 })
 export class PendingTasks {
 
-  private store = inject(Store<AppState>);
+
+
+  private taskFacade = inject(TaskFacade);
 
   authService = inject(AuthService);
 
-  totalCount$ = this.store.select(selectTotalCount);
-  pendingCount$ = this.store.select(selectPendingCount);
-  completedCount$ = this.store.select(selectCompletedCount);
+  totalCount$ = this.taskFacade.totalCount$;
+  pendingCount$ = this.taskFacade.pendingCount$;
+  completedCount$ = this.taskFacade.completedCount$;
 
-  tasks$ = this.store.select(selectTasks);
-  pendingTasks$ = this.store.select(selectPendingTasks);
-  completedTasks$ = this.store.select(selectCompletedTasks);
+  tasks$ = this.taskFacade.tasks$;
+  pendingTasks$ = this.taskFacade.pendingTasks$;
+  completedTasks$ = this.taskFacade.completedTasks$
 
   probarNgRx() {
-    this.store.dispatch(
-      addTask({
-        title: 'Prueba NgRx'
-      })
+    this.taskFacade.addTask(
+      'Nueva tarea'
     );
   }
 
   onToggleCompletada(id: number | string) {
 
-    this.store.dispatch(
-      toggleTask({ id })
-    );
+    this.taskFacade
+      .toggleTask(id);
 
   }
 
   onEliminarTarea(id: number | string) {
 
-    this.store.dispatch(
-      moveToTrash({ id })
-    );
+    this.taskFacade
+      .moveToTrash(id);
 
   }
 
   borrarPrimera() {
 
-    this.store
-      .select(selectTasks)
+    this.tasks$
       .pipe(take(1))
       .subscribe(tasks => {
 
         if (tasks.length > 0) {
-
-          this.store.dispatch(
-            deleteForeverTask({
-              id: tasks[0].id
-            })
-          );
+          this.taskFacade
+          .moveToTrash(tasks[0].id);
 
         }
 
@@ -96,18 +71,13 @@ export class PendingTasks {
 
   togglePrimera() {
 
-    this.store
-      .select(selectTasks)
+    this.tasks$
       .pipe(take(1))
       .subscribe(tasks => {
 
         if (tasks.length > 0) {
-
-          this.store.dispatch(
-            toggleTask({
-              id: tasks[0].id
-            })
-          );
+          this.taskFacade
+            .toggleTask(tasks[0].id);
 
         }
 
@@ -123,12 +93,8 @@ export class PendingTasks {
 
         if (tasks.length > 0) {
 
-          this.store.dispatch(
-            editTask({
-              id: tasks[0].id,
-              titulo: 'Editada con NgRx'
-            })
-          );
+          this.taskFacade
+            .editTask(tasks[0].id,'Editada con NgRx');
 
         }
 
