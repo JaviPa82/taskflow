@@ -1,19 +1,21 @@
-import { Component,inject } from '@angular/core';
+import { Component,inject,HostListener } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map, switchMap, of } from 'rxjs';
 
 import { ApiTaskService } from '../../../../core/services/api-task';
 import { Task } from '../../../../core/models/task.interface';
-import { AbstractControl, ValidationErrors } from '@angular/forms';
 import { tituloProhibidoValidator } from '../../../../shared/validators/titulo-prohibido.validator';
 
 import { passwordsCoincidenValidator } from '../../../../shared/validators/passwords-coinciden.validator';
+import { HighlightDirective } from '../../../../shared/directives/highlight.directive';
+
 
 @Component({
   selector: 'app-reactive-form-demo',
   imports: [
-    ReactiveFormsModule
-  ],
+    ReactiveFormsModule,
+    HighlightDirective
+],
   templateUrl: './reactive-form-demo.html',
   styleUrl: './reactive-form-demo.scss'
 })
