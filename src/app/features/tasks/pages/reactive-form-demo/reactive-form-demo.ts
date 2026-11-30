@@ -5,7 +5,9 @@ import { debounceTime, distinctUntilChanged, map, switchMap, of } from 'rxjs';
 import { ApiTaskService } from '../../../../core/services/api-task';
 import { Task } from '../../../../core/models/task.interface';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
+import { tituloProhibidoValidator } from '../../../../shared/validators/titulo-prohibido.validator';
 
+import { passwordsCoincidenValidator } from '../../../../shared/validators/passwords-coinciden.validator';
 
 @Component({
   selector: 'app-reactive-form-demo',
@@ -110,47 +112,4 @@ export class ReactiveFormDemo {
   }
 
   
-}
-export function tituloProhibidoValidator( control: AbstractControl ): ValidationErrors | null {
-
-  const prohibidos = [
-    'admin',
-    'test',
-    '123'
-  ];
-
-  const texto = control.value?.toLowerCase();
-
-  if ( prohibidos.includes(texto) ) {
-
-    return {
-      tituloProhibido: true
-    };
-
-  }
-
-  return null;
-}
-
-export function passwordsCoincidenValidator( control: AbstractControl ): ValidationErrors | null {
-
-  const password =
-    control.get('password')
-      ?.value;
-
-  const confirmPassword =
-    control.get('confirmPassword')
-      ?.value;
-
-  if (
-    password !== confirmPassword
-  ) {
-
-    return {
-      passwordsDistintas: true
-    };
-
-  }
-
-  return null;
 }
