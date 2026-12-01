@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard'
+import { pendingChangesGuard } from './core/guards/pending-changes.guard'
 
 export const routes: Routes = [
     {
@@ -55,7 +56,10 @@ export const routes: Routes = [
       loadComponent: () =>
         import(
           './features/tasks/pages/reactive-form-demo/reactive-form-demo'
-        ).then(m => m.ReactiveFormDemo)
+        ).then(m => m.ReactiveFormDemo),
+      canDeactivate: [
+        pendingChangesGuard
+      ]
     }
 
 ];

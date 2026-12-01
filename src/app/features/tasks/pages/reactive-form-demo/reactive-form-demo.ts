@@ -8,6 +8,7 @@ import { tituloProhibidoValidator } from '../../../../shared/validators/titulo-p
 
 import { passwordsCoincidenValidator } from '../../../../shared/validators/passwords-coinciden.validator';
 import { HighlightDirective } from '../../../../shared/directives/highlight.directive';
+import { CanComponentDeactivate } from '../../../../core/guards/pending-changes.guard';
 
 
 @Component({
@@ -21,7 +22,23 @@ import { HighlightDirective } from '../../../../shared/directives/highlight.dire
 })
 
 
-export class ReactiveFormDemo {
+export class ReactiveFormDemo implements CanComponentDeactivate{
+
+  canDeactivate(): boolean {
+
+    if (
+      this.taskForm.dirty
+    ) {
+
+      return confirm(
+        'Hay cambios sin guardar. ¿Deseas salir?'
+      );
+
+    }
+
+    return true;
+
+  }
   private fb = inject(FormBuilder);
   private apiTaskService = inject(ApiTaskService);
   resultados: Task[] = [];
