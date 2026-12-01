@@ -1,4 +1,4 @@
-import { Component,inject,HostListener } from '@angular/core';
+import { Component,inject,DestroyRef } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map, switchMap, combineLatest,forkJoin } from 'rxjs';
 
@@ -16,6 +16,8 @@ import { selectTotalCount, selectPendingCount, selectCompletedCount } from '../.
 
 import { AppState } from '../../store/task.state';
 
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 
 @Component({
   selector: 'app-reactive-form-demo',
@@ -29,7 +31,7 @@ import { AppState } from '../../store/task.state';
 
 
 export class ReactiveFormDemo implements CanComponentDeactivate{
-
+  private destroyRef = inject(DestroyRef);
   private store = inject(Store<AppState>);
 
   canDeactivate(): boolean {
@@ -135,6 +137,8 @@ export class ReactiveFormDemo implements CanComponentDeactivate{
       map(value => value.titulo ?? ''),
 
       debounceTime(1000),
+      
+      takeUntilDestroyed( this.destroyRef ),
 
       distinctUntilChanged(),
 
