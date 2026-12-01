@@ -1,6 +1,6 @@
 import { Component,inject,HostListener } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { debounceTime, distinctUntilChanged, map, switchMap, of } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, switchMap, combineLatest,forkJoin } from 'rxjs';
 
 import { ApiTaskService } from '../../../../core/services/api-task';
 import { Task } from '../../../../core/models/task.interface';
@@ -9,6 +9,12 @@ import { tituloProhibidoValidator } from '../../../../shared/validators/titulo-p
 import { passwordsCoincidenValidator } from '../../../../shared/validators/passwords-coinciden.validator';
 import { HighlightDirective } from '../../../../shared/directives/highlight.directive';
 import { CanComponentDeactivate } from '../../../../core/guards/pending-changes.guard';
+
+import { Store } from '@ngrx/store';
+
+import { selectTotalCount, selectPendingCount, selectCompletedCount } from '../../store/selectors/task.selectors';
+
+import { AppState } from '../../store/task.state';
 
 
 @Component({
@@ -23,6 +29,8 @@ import { CanComponentDeactivate } from '../../../../core/guards/pending-changes.
 
 
 export class ReactiveFormDemo implements CanComponentDeactivate{
+
+  private store = inject(Store<AppState>);
 
   canDeactivate(): boolean {
 
@@ -39,6 +47,8 @@ export class ReactiveFormDemo implements CanComponentDeactivate{
     return true;
 
   }
+
+  
   private fb = inject(FormBuilder);
   private apiTaskService = inject(ApiTaskService);
   resultados: Task[] = [];
@@ -79,6 +89,46 @@ export class ReactiveFormDemo implements CanComponentDeactivate{
   }
 );
   constructor() {
+
+    combineLatest({
+
+      total :
+        this.store.select(
+          selectTotalCount
+        ),
+
+      pendientes:
+        this.store.select(
+          selectPendingCount
+        ),
+
+      completadas:
+        this.store.select(
+          selectCompletedCount
+      )
+
+    }).subscribe(resultado => {
+
+        console.log(resultado);
+
+      });
+
+    forkJoin({
+
+      tareas:
+        this.apiTaskService
+          .getTasks(),
+
+      tareas2:
+        this.apiTaskService
+          .getTasks()
+
+      })
+      .subscribe(resultado => {
+
+        console.log(resultado);
+
+      });
     
     this.taskForm.valueChanges.pipe(
 
@@ -116,7 +166,9 @@ export class ReactiveFormDemo implements CanComponentDeactivate{
 
       });
 
-  }
+
+
+    }
 
   onSubmit() {
 
