@@ -4,6 +4,8 @@ import { ApiTasks } from './api-tasks';
 
 import { provideMockStore } from '@ngrx/store/testing';
 
+import { provideRouter } from '@angular/router';
+
 describe('ApiTasks', () => {
   let component: ApiTasks;
   let fixture: ComponentFixture<ApiTasks>;
@@ -18,9 +20,11 @@ describe('ApiTasks', () => {
               tasks: [],
               trash: [],
               apiTasks: []
+              
             }
           }
-        })
+        }),
+        provideRouter ([])
       ]
     }).compileComponents();
 
