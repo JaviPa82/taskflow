@@ -67,8 +67,6 @@
 
   }
 
- 
-
 
 
 <form
@@ -93,3 +91,23 @@
 
     }
   </form>
+
+  <p>
+
+    Total tareas:
+    {{ totalSignal() }}
+
+  </p>
+  <button
+    (click)="incrementar()">
+
+    Incrementar contador
+
+  </button>
+
+  <p>
+
+    Valor:
+    {{ contadorDemo() }}
+
+  </p>

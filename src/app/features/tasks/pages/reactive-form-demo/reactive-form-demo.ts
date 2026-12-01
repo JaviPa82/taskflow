@@ -1,4 +1,4 @@
-import { Component,inject,DestroyRef } from '@angular/core';
+import { Component,inject,DestroyRef,signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map, switchMap, combineLatest,forkJoin } from 'rxjs';
 
@@ -18,6 +18,8 @@ import { AppState } from '../../store/task.state';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+import { toSignal,toObservable } from '@angular/core/rxjs-interop';
+
 
 @Component({
   selector: 'app-reactive-form-demo',
@@ -33,6 +35,21 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 export class ReactiveFormDemo implements CanComponentDeactivate{
   private destroyRef = inject(DestroyRef);
   private store = inject(Store<AppState>);
+
+  contadorDemo = signal(0);
+  contadorDemo$ = toObservable( this.contadorDemo );
+
+  totalSignal = toSignal(
+
+    this.store.select(
+      selectTotalCount
+    ),
+
+    {
+      initialValue: 0
+    }
+
+  );
 
   canDeactivate(): boolean {
 
@@ -170,9 +187,17 @@ export class ReactiveFormDemo implements CanComponentDeactivate{
 
       });
 
+    this.contadorDemo$
+      .subscribe(valor => {
 
+        console.log(
+          'Signal convertido:',
+          valor
+        );
 
-    }
+      });
+
+  }
 
   onSubmit() {
 
@@ -186,5 +211,11 @@ export class ReactiveFormDemo implements CanComponentDeactivate{
 
   }
 
-  
+  incrementar() {
+
+    this.contadorDemo.update(
+      v => v + 1
+    );
+
+  }
 }
