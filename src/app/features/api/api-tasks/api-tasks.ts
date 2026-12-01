@@ -11,6 +11,8 @@ import { selectApiTasks } from '../../tasks/store/selectors/task.selectors';
 
 import { AppState } from '../../tasks/store/task.state';
 
+import { ActivatedRoute } from '@angular/router';
+
 @Component({
   selector: 'app-api-tasks',
   imports: [ CommonModule, AsyncPipe ],
@@ -18,9 +20,11 @@ import { AppState } from '../../tasks/store/task.state';
   styleUrl: './api-tasks.scss',
   standalone: true
 })
-export class ApiTasks implements OnInit{
- 
 
+
+export class ApiTasks implements OnInit {
+ 
+  private route =  inject(ActivatedRoute);
   nuevaTarea = signal('');
   
   tareaEditando: string | number = '';

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard'
 import { pendingChangesGuard } from './core/guards/pending-changes.guard'
+import { apiTasksResolver } from './core/resolvers/api-tasks.resolver'
 
 export const routes: Routes = [
     {
@@ -36,7 +37,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/api/api-tasks/api-tasks')
         .then(m => m.ApiTasks),
-        canActivate: [authGuard]
+        canActivate: [authGuard],
+        resolve: {
+          tasks: apiTasksResolver
+        }
     },
     {
     path: 'api-statistics',
