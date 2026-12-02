@@ -51,8 +51,14 @@
       "email": "luis@test.com",
       "activo": false,
       "fechaCreacion": "2026-01-02"
+    },
+    {
+      "nombre": "Marisa Matin",
+      "email": "marisa@marisa.com",
+      "activo": true,
+      "fechaCreacion": "2026-12-02T10:03:38.518Z",
+      "id": "BwGSNi6_vso"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
-
 }

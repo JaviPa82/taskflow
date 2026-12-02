@@ -12,19 +12,28 @@ import { User }
 })
 export class UserApiService {
 
-  private http =
-    inject(HttpClient);
+    private http =
+        inject(HttpClient);
 
-  private apiUrl =
-    'http://localhost:3000/users';
+    private apiUrl =
+        'http://localhost:3000/users';
 
-  getUsers():
-    Observable<User[]> {
+    getUsers():
+        Observable<User[]> {
 
-    return this.http.get<
-      User[]
-    >(this.apiUrl);
+        return this.http.get<
+        User[]
+        >(this.apiUrl);
 
-  }
+    }
+    crearUsuario(
+        user: Omit<User, 'id'>
+        ) {
 
+        return this.http.post<User>(
+            this.apiUrl,
+            user
+        );
+
+    }
 }

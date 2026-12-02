@@ -7,7 +7,30 @@
 <h1>
   Administración de usuarios
 </h1>
+<form
+  [formGroup]="userForm"
+  (ngSubmit)="crearUsuario()">
 
+  <input
+    type="text"
+    formControlName="nombre"
+    placeholder="Nombre">
+
+  <input
+    type="email"
+    formControlName="email"
+    placeholder="Email">
+
+  <button
+    type="submit"
+    [disabled]="userForm.invalid">
+
+    Crear usuario
+
+  </button>
+
+</form>
+<br><br>
 <ul>
 
   @for (
