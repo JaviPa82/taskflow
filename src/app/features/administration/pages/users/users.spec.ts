@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+
+import { UserApiService } from '../../services/user-api.service';
 
 import { Users } from './users';
 
@@ -9,6 +12,23 @@ describe('Users', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Users],
+      providers: [
+
+        {
+
+          provide: UserApiService,
+
+          useValue: {
+
+            getUsers: () => of([]),
+
+            crearUsuario: () => of({})
+
+          }
+
+        }
+
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Users);
