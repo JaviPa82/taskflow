@@ -37,5 +37,22 @@
       "id": "21K_fDni7Y4"
     }
   ],
+  "users": [
+    {
+      "id": "1",
+      "nombre": "Ana García",
+      "email": "ana@test.com",
+      "activo": true,
+      "fechaCreacion": "2026-01-01"
+    },
+    {
+      "id": "2",
+      "nombre": "Luis Pérez",
+      "email": "luis@test.com",
+      "activo": false,
+      "fechaCreacion": "2026-01-02"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
+
 }

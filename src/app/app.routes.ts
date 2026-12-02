@@ -64,6 +64,14 @@ export const routes: Routes = [
       canDeactivate: [
         pendingChangesGuard
       ]
+    },
+    {
+      path: 'administration',
+      loadComponent: () =>
+        import(
+          './features/administration/pages/users/users'
+        ).then(m => m.Users),
+      canActivate: [authGuard]
     }
 
 ];

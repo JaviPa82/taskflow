@@ -1,0 +1,28 @@
+<h1>
+  Administración de usuarios
+</h1>
+<p>
+  Fase 16 iniciada
+</p>
+<h1>
+  Administración de usuarios
+</h1>
+
+<ul>
+
+  @for (
+    user of users();
+    track user.id
+  ) {
+
+    <li>
+
+      {{ user.nombre }}
+      -
+      {{ user.email }}
+
+    </li>
+
+  }
+
+</ul>
