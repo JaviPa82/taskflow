@@ -3,12 +3,25 @@ import { UserApiService } from '../../services/user-api.service'
 import { User } from '../../models/user.interface';
 
 import { FormBuilder, ReactiveFormsModule, Validators,FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
   selector: 'app-users',
+  standalone: true,
   imports: [
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatCardModule,
+    MatListModule
   ],
   templateUrl: './users.html',
   styleUrl: './users.scss',
@@ -88,7 +101,7 @@ export class Users {
         );
 
         this.userForm.reset();
-        
+
         alert('Usuario creado correctamente');
       });
 

@@ -1,30 +1,42 @@
-<h1>
-  Administración de usuarios
-</h1>
-<p>
-  Fase 16 iniciada
-</p>
-<h1>
-  Administración de usuarios
-</h1>
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      Administración de usuarios
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    CRUD de usuarios de TaskFlow
+  </mat-card-content>
+</mat-card>
+
 <form
   [formGroup]="userForm"
   (ngSubmit)="crearUsuario()">
 
-  <input
-    type="text"
-    formControlName="nombre"
-    placeholder="Nombre">
+  <mat-form-field appearance="outline">
+    <mat-label>Nombre</mat-label>
+    <input
+      matInput
+      formControlName="nombre"
+      placeholder="Introduce el nombre">
+  </mat-form-field>
 
-  <input
-    type="email"
-    formControlName="email"
-    placeholder="Email">
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input
+      matInput
+      type="email"
+      formControlName="email"
+      placeholder="usuario@correo.com">
+  </mat-form-field>
 
   <button
+    mat-raised-button
+    color="primary" 
     type="submit"
     [disabled]="userForm.invalid">
-
+    <mat-icon>person_add</mat-icon>
     Crear usuario
 
   </button>
@@ -51,36 +63,26 @@
 </form>
 <br><br>
 
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Usuarios</mat-card-title>
+  </mat-card-header>
 
-<br><br>
-<ul>
-
- @for ( user of users(); track user.id) {
-
-  <li>
-
-  {{ user.nombre }}
-  -
-  {{ user.email }}
-
-  <button
-    type="button"
+  <mat-list>
+    @for(user of users(); track user.id) {
+      <mat-list-item>
+        <span>
+          {{ user.nombre }} - {{ user.email }}
+        </span>
+        <button mat-button color="primary" type="button"
     (click)="editar(user)">
+          Editar
+        </button>
 
-    Editar
-
-  </button>
-
-  <button
-    type="button"
-    (click)="eliminarUsuario(user.id)">
-
-    Eliminar
-
-  </button>
-
-</li>
-
-}
-
-</ul>
+        <button mat-button color="warn" type="button" (click)="eliminarUsuario(user.id)">
+          Eliminar
+        </button>
+      </mat-list-item>
+    }
+  </mat-list>
+</mat-card>
