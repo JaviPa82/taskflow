@@ -36,4 +36,21 @@ export class UserApiService {
         );
 
     }
+
+    updateUser(user: User) {
+
+        return this.http.put<User>(
+            `${this.apiUrl}/${user.id}`,
+            user
+        );
+
+    }
+    
+    deleteUser(id: string) {
+
+  return this.http.delete(
+    `${this.apiUrl}/${id}`
+  );
+
+}
 }

@@ -29,23 +29,58 @@
 
   </button>
 
+@if(editingUser){
+
+  <input
+    [ngModelOptions]="{standalone: true}"
+    [(ngModel)]="editingUser.nombre">
+
+  <input
+    [ngModelOptions]="{standalone: true}"
+    [(ngModel)]="editingUser.email">
+
+  <button
+    (click)="guardarEdicion()">
+
+    Guardar
+
+  </button>
+
+}
+
 </form>
+<br><br>
+
+
 <br><br>
 <ul>
 
-  @for (
-    user of users();
-    track user.id
-  ) {
+ @for ( user of users(); track user.id) {
 
-    <li>
+  <li>
 
-      {{ user.nombre }}
-      -
-      {{ user.email }}
+  {{ user.nombre }}
+  -
+  {{ user.email }}
 
-    </li>
+  <button
+    type="button"
+    (click)="editar(user)">
 
-  }
+    Editar
+
+  </button>
+
+  <button
+    type="button"
+    (click)="eliminarUsuario(user.id)">
+
+    Eliminar
+
+  </button>
+
+</li>
+
+}
 
 </ul>

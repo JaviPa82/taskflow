@@ -2,11 +2,14 @@ import { Component,inject,signal } from '@angular/core';
 import { UserApiService } from '../../services/user-api.service'
 import { User } from '../../models/user.interface';
 
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators,FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-users',
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    FormsModule
+  ],
   templateUrl: './users.html',
   styleUrl: './users.scss',
 })
@@ -21,6 +24,7 @@ export class Users {
   private fb =
   inject(FormBuilder);
 
+  editingUser: User | null = null;
   userForm =
     this.fb.group({
 
@@ -41,16 +45,9 @@ export class Users {
       ]
 
     });
+
   constructor() {
-    this.userApiService
-      .getUsers()
-      .subscribe(users => {
-
-        this.users.set(
-          users
-        );
-
-      });
+    this.loadUsers();
   }
 
   crearUsuario() {
@@ -65,7 +62,7 @@ export class Users {
 
     this.userApiService
       .crearUsuario({
-
+        
         nombre:
           formValue.nombre ?? '',
 
@@ -91,9 +88,61 @@ export class Users {
         );
 
         this.userForm.reset();
+        
+        alert('Usuario creado correctamente');
+      });
 
+  }
+  editar(user: User) {
+
+    this.editingUser = { ...user };
+
+  }
+
+
+  guardarEdicion() {
+
+    if(!this.editingUser) {
+      return;
+    }
+
+    this.userApiService
+      .updateUser(this.editingUser)
+      .subscribe(() => {
+
+        this.loadUsers();
+
+        this.editingUser = null;
+       
+        alert('Usuario actualizado correctamente');
       });
 
   }
 
+  loadUsers() {
+
+    this.userApiService
+      .getUsers()
+      .subscribe(users => {
+
+        this.users.set(users);
+
+      });
+
+  }
+  eliminarUsuario(id: string) {
+
+    if (!confirm('¿Eliminar usuario?')) {
+      return;
+    }
+
+    this.userApiService
+      .deleteUser(id)
+      .subscribe(() => {
+
+        this.loadUsers();
+        alert('Usuario eliminado correctamente');
+      });
+
+  }
 }

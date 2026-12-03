@@ -40,7 +40,7 @@
   "users": [
     {
       "id": "1",
-      "nombre": "Ana García",
+      "nombre": "Marta García",
       "email": "ana@test.com",
       "activo": true,
       "fechaCreacion": "2026-01-01"
